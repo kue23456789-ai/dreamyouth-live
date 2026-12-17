@@ -150,7 +150,11 @@ a.card:hover { border-color: rgba(255, 184, 77, .5); transform: translateY(-4px)
 .drift-word span + span { color: transparent; -webkit-text-stroke: 2px var(--ivory); }
 .drift-word small { margin-top: 22px; font-size: clamp(14px, 1.5vw, 18px); font-weight: 700; color: var(--amber); letter-spacing: 0.02em; }
 .drift-ph { position: absolute; top: 0; left: var(--x); width: var(--w); aspect-ratio: var(--ar); object-fit: cover; border-radius: 10px; z-index: 2; pointer-events: none; user-select: none; -webkit-user-drag: none; will-change: transform; transform: translate3d(0, 110vh, 0); box-shadow: 0 30px 60px rgba(0,0,0,.45); }
-.drift-ph.far { z-index: 0; filter: brightness(.55) saturate(.9); box-shadow: none; }
+.drift-ph.mid { z-index: 1; filter: brightness(.78) blur(1.2px); box-shadow: 0 20px 40px rgba(0,0,0,.4); }
+.drift-ph.far { z-index: 0; filter: brightness(.42) saturate(.8) blur(3.5px); box-shadow: none; border-radius: 6px; }
+.drift-word { z-index: 2; }
+.drift-ph:not(.far):not(.mid) { z-index: 3; }
+.drift-stage::after { content: ""; position: absolute; inset: 0; z-index: 4; pointer-events: none; background: radial-gradient(120% 90% at 50% 50%, transparent 55%, rgba(7,7,8,.55) 100%); }
 .camp .camp-videos { margin-top: 0; }
 
 
