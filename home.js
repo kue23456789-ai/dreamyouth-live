@@ -67,10 +67,11 @@
       $("leaderList").replaceChildren(...data.leaders.map((l) => {
         const li = el("li");
         const a = el("a");
-        if (l.phone) a.href = `tel:${l.phone.replace(/[^0-9]/g, "")}`;
-        else if (l.instagram && safeUrl(l.instagram)) { a.href = l.instagram; a.target = "_blank"; a.rel = "noopener"; }
-        a.append(el("strong", "", [l.name, l.phone].filter(Boolean).join(" · ")));
-        if (l.role) a.append(el("span", "label", l.role));
+        // 홈에는 전화번호를 싣지 않아요. 인스타그램으로 연결해요.
+        const ig = l.instagram && safeUrl(l.instagram) ? l.instagram : "https://www.instagram.com/dreamyou_th";
+        a.href = ig; a.target = "_blank"; a.rel = "noopener";
+        a.append(el("strong", "", l.name || ""));
+        a.append(el("span", "label", [l.role, "인스타그램 메시지"].filter(Boolean).join(" · ")));
         li.append(a);
         return li;
       }));
