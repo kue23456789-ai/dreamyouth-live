@@ -69,7 +69,7 @@ h1, h2, h3, p { margin: 0; }
 .marquee { overflow: hidden; border-top: 1px solid var(--hair); border-bottom: 1px solid var(--hair); padding: 30px 0; }
 .marquee-track { display: flex; width: max-content; gap: 56px; animation: marquee 38s linear infinite; }
 .marquee:hover .marquee-track { animation-duration: 70s; }
-.marquee span { font-family: var(--display); font-size: clamp(96px, 13vw, 176px); line-height: 1; color: var(--ivory); white-space: nowrap; }
+.marquee span { font-weight: 900; font-size: clamp(64px, 9vw, 128px); letter-spacing: -0.05em; line-height: 1.1; color: var(--ivory); white-space: nowrap; }
 .marquee span.o { color: transparent; -webkit-text-stroke: 2px var(--ivory); }
 @keyframes marquee { to { transform: translateX(calc(-50% - 28px)); } }
 
@@ -102,15 +102,16 @@ a.card:hover { border-color: rgba(255, 184, 77, .5); transform: translateY(-4px)
 .card span:not(.label) { color: var(--muted); font-size: 15px; line-height: 1.6; }
 
 .steps { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--hair); }
-.steps li { display: grid; grid-template-columns: 140px minmax(0, 1fr) 340px; align-items: center; gap: 16px; padding: 22px 0; border-bottom: 1px solid var(--hair); }
+.steps li { display: grid; grid-template-columns: 72px 200px minmax(0, 1fr); align-items: center; gap: 16px; padding: 22px 0; border-bottom: 1px solid var(--hair); }
 .steps strong { font-size: 22px; font-weight: 700; }
 .steps span:not(.label) { color: var(--muted); font-size: 15px; }
 
 .duo { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; padding-top: 96px; padding-bottom: 40px; }
 .feature { position: relative; isolation: isolate; overflow: hidden; display: flex; flex-direction: column; justify-content: flex-end; gap: 10px; min-height: 460px; padding: 28px; border-radius: 6px; text-decoration: none; }
-.feature::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(7,7,8,0) 30%, rgba(7,7,8,.88) 100%), url("school-church/images/school-hero.jpg") center / cover no-repeat; transition: transform .8s var(--ease); }
+.feature::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(7,7,8,0) 30%, rgba(7,7,8,.88) 100%), url("images/camp/camp-135.jpg") center / cover no-repeat; transition: transform .8s var(--ease); }
 .feature:hover::before { transform: scale(1.04); }
-.feature-title { font-family: var(--display); font-weight: 400; font-size: clamp(52px, 6.4vw, 76px); line-height: .9; }
+.feature-title { font-weight: 800; font-size: clamp(32px, 4vw, 48px); line-height: 1.2; letter-spacing: -0.04em; }
+.feature-more { font-size: 15px; font-weight: 700; color: var(--amber); }
 .panel { display: flex; flex-direction: column; gap: 16px; padding: 28px; border-radius: 6px; border: 1px solid var(--hair); background: var(--panel); }
 .panel h3 { font-size: 22px; font-weight: 700; }
 .contact-list { list-style: none; margin: 0; padding: 0; }
@@ -118,11 +119,48 @@ a.card:hover { border-color: rgba(255, 184, 77, .5); transform: translateY(-4px)
 .contact-list li a:hover strong { color: var(--amber); }
 .contact-list strong { font-size: 19px; font-weight: 700; transition: color .2s; }
 
-.press { align-items: center; text-align: center; padding-bottom: 96px; }
-.press .rule, .press .strip { align-self: stretch; }
+/* 제목 묶음 (모든 섹션 왼쪽 정렬로 통일) */
+.head { display: flex; flex-direction: column; gap: 14px; max-width: 860px; }
+.title-ko { font-weight: 800; font-size: clamp(32px, 5vw, 64px); line-height: 1.18; letter-spacing: -0.04em; color: var(--ivory); text-wrap: balance; }
+.head-desc { color: var(--muted); font-size: 17px; line-height: 1.7; text-wrap: pretty; max-width: 640px; }
+.hero-lead { font-weight: 700; font-size: clamp(19px, 2.4vw, 28px); line-height: 1.45; letter-spacing: -0.03em; color: var(--ivory); text-wrap: balance; }
+.br-m { display: none; }
+.console-title { font-size: 18px; font-weight: 700; }
+.note-center { display: flex; justify-content: center; }
+
+/* ---------- 여름수련회 ---------- */
+.camp-videos { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2.2fr); gap: 20px; align-items: start; margin-top: 8px; }
+.video { margin: 0; display: flex; flex-direction: column; gap: 14px; }
+.video-frame { position: relative; overflow: hidden; border-radius: 8px; border: 1px solid var(--hair); background: #141115; }
+.video-short .video-frame { aspect-ratio: 9 / 16; }
+.video-wide .video-frame { aspect-ratio: 16 / 9; }
+.video-frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.video figcaption { order: -1; display: flex; flex-direction: column; gap: 6px; min-height: 76px; }
+.video figcaption strong { font-size: 20px; font-weight: 700; line-height: 1.35; }
+.video figcaption span:not(.label) { color: var(--muted); font-size: 15px; }
+
+.gallery { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-auto-rows: 220px; grid-auto-flow: dense; gap: 12px; margin-top: 24px; }
+.ph { position: relative; margin: 0; overflow: hidden; border-radius: 8px; background: #141115; }
+.ph-a { grid-column: span 2; grid-row: span 2; }
+.ph-b { grid-column: span 2; }
+.ph img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .9s var(--ease); }
+.ph:hover img { transform: scale(1.05); }
+.ph figcaption { position: absolute; left: 0; right: 0; bottom: 0; padding: 40px 16px 14px; background: linear-gradient(180deg, rgba(7,7,8,0), rgba(7,7,8,.82)); font-size: 15px; font-weight: 700; }
+
+.film { overflow: hidden; margin: 12px calc(var(--gutter) * -1) 8px; -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); }
+.film-track { display: flex; gap: 12px; width: max-content; animation: film 60s linear infinite; }
+.film:hover .film-track { animation-play-state: paused; }
+.film img { height: 200px; width: auto; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 8px; display: block; }
+@keyframes film { to { transform: translateX(-50%); } }
+
+/* ---------- 마무리 (사진 배경) ---------- */
+.press { position: relative; isolation: isolate; overflow: hidden; display: flex; justify-content: center; margin-top: 96px; padding: 140px var(--gutter); text-align: center; }
+.press-bg { position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(7,7,8,.95) 0%, rgba(7,7,8,.74) 35%, rgba(7,7,8,.78) 70%, rgba(7,7,8,.97) 100%), url("images/camp/camp-001.jpg") center 30% / cover no-repeat; }
+.press-copy { display: flex; flex-direction: column; align-items: center; gap: 22px; max-width: 900px; }
+.press .hero-lead { font-weight: 600; font-size: clamp(16px, 1.8vw, 20px); color: #e9e2d6; }
 
 /* ---------- 푸터 ---------- */
-.ft { max-width: calc(var(--maxw) + var(--gutter) * 2); margin: 40px auto 0; padding: 40px var(--gutter) calc(env(safe-area-inset-bottom, 0px) + 40px); border-top: 1px solid var(--hair); }
+.ft { max-width: calc(var(--maxw) + var(--gutter) * 2); margin: 0 auto; padding: 40px var(--gutter) calc(env(safe-area-inset-bottom, 0px) + 40px); border-top: 1px solid var(--hair); }
 .ft-top { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; }
 .ft-logo { font-family: var(--display); font-size: clamp(54px, 9.6vw, 124px); line-height: .9; }
 .ft-info { max-width: 360px; color: var(--muted); font-size: 15px; }
@@ -145,7 +183,8 @@ a.card:hover { border-color: rgba(255, 184, 77, .5); transform: translateY(-4px)
 
 /* ---------- 반응형 ---------- */
 @media (max-width: 1020px) {
-  .steps li { grid-template-columns: 110px minmax(0, 1fr) 260px; }
+  .gallery { grid-template-columns: repeat(3, minmax(0, 1fr)); grid-auto-rows: 200px; }
+  .steps li { grid-template-columns: 56px 160px minmax(0, 1fr); }
 }
 @media (max-width: 760px) {
   .nv { padding-top: calc(env(safe-area-inset-top, 0px) + 12px); padding-bottom: 12px; flex-wrap: wrap; }
@@ -169,4 +208,15 @@ a.card:hover { border-color: rgba(255, 184, 77, .5); transform: translateY(-4px)
   .duo { grid-template-columns: 1fr; padding-top: 72px; }
   .feature { min-height: 340px; }
   .ft-top { flex-direction: column; align-items: flex-start; }
+  .br-m { display: inline; }
+  .head-desc { font-size: 15.5px; }
+  .camp-videos { grid-template-columns: 1fr; }
+  .video-short { width: min(100%, 300px); margin: 0 auto; }
+  .video figcaption { min-height: 0; }
+  .gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: 150px; gap: 8px; }
+  .ph-a { grid-column: span 2; grid-row: span 2; }
+  .ph-b { grid-column: span 2; }
+  .ph figcaption { padding: 28px 10px 9px; font-size: 13px; }
+  .film img { height: 140px; }
+  .press { margin-top: 72px; padding: 110px var(--gutter); }
 }
