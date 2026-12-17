@@ -57,7 +57,7 @@
       const x0 = Math.min(...pos.map((p) => p.x));
       const x = Math.max(6, x0 - Math.min(30, x0 * 0.55));
       top = pos[0].y;
-      const footer = document.querySelector(".ft, footer");
+      const footer = document.querySelector(".press, .connect, .ft, footer");
       const end = footer ? footer.getBoundingClientRect().top + scrollY - 40 : pos[pos.length - 1].y;
       height = Math.max(1, Math.max(end, pos[pos.length - 1].y) - top);
       Object.assign(spine.style, { left: `${x - 1}px`, top: `${top}px`, height: `${height}px` });

@@ -9,15 +9,18 @@
 
   <link rel="preload" href="school-church/fonts/BebasNeue.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="school-church/fonts/PretendardVariable.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="home.css?v=20261217d" />
-  <link rel="stylesheet" href="school-church/fx.css?v=2" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&display=swap" />
+  <link rel="stylesheet" href="home.css?v=20261217e" />
+  <link rel="stylesheet" href="school-church/fx.css?v=3" />
   <script src="school-church/motion.js"></script>
 </head>
 <body>
   <a class="skip-link" href="#theme">본문으로 건너뛰기</a>
 
   <header class="nv" id="top">
-    <a class="nv-logo" href="index.html">DREAMYOUTH</a>
+    <a class="nv-logo" href="index.html">Dream Youth</a>
     <button type="button" class="nv-toggle" aria-expanded="false" aria-controls="nvLinks">메뉴 <span aria-hidden="true"></span></button>
     <nav class="nv-links" id="nvLinks" aria-label="주요 메뉴">
       <a href="#theme">2027 주제</a>
@@ -25,9 +28,13 @@
       <a href="#camp">여름수련회</a>
       <a href="https://schoolchurch.pages.dev" target="_blank" rel="noopener">스쿨처치</a>
       <a href="#contact">오시는 길</a>
-      <a href="https://www.instagram.com/dreamyou_th" target="_blank" rel="noopener">인스타그램</a>
-      <a href="https://youtube.com/@dream_youth" target="_blank" rel="noopener">유튜브</a>
+      <a class="nv-only-m" href="https://www.instagram.com/dreamyou_th" target="_blank" rel="noopener">인스타그램</a>
+      <a class="nv-only-m" href="https://youtube.com/@dream_youth" target="_blank" rel="noopener">유튜브</a>
     </nav>
+    <div class="nv-social">
+      <a href="https://www.instagram.com/dreamyou_th" target="_blank" rel="noopener" aria-label="인스타그램"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="17.4" cy="6.6" r="1.1" fill="currentColor"/></svg></a>
+      <a href="https://youtube.com/@dream_youth" target="_blank" rel="noopener" aria-label="유튜브"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="4" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 9.2v5.6l4.8-2.8z" fill="currentColor"/></svg></a>
+    </div>
   </header>
 
   <main>
@@ -39,9 +46,15 @@
         <source src="images/camp/hero.mp4" type="video/mp4" />
       </video>
       <div class="hero-shade" aria-hidden="true"></div>
+      <div class="follow" aria-label="드림유스 SNS">
+        <a href="https://www.instagram.com/dreamyou_th" target="_blank" rel="noopener" aria-label="인스타그램"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="17.4" cy="6.6" r="1.1" fill="currentColor"/></svg></a>
+        <a href="https://youtube.com/@dream_youth" target="_blank" rel="noopener" aria-label="유튜브"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="4" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 9.2v5.6l4.8-2.8z" fill="currentColor"/></svg></a>
+        <span class="follow-line" aria-hidden="true"></span>
+        <span class="follow-text" aria-hidden="true">FOLLOW</span>
+      </div>
       <div class="hero-copy" data-parallax>
         <p class="label" data-rise="load">2027 드림유스 · WORSHIP</p>
-        <h1 class="poster" id="heroTitle" data-words="load">DREAM YOUTH</h1>
+        <h1 class="poster" id="heroTitle" data-words="load">Dream Youth</h1>
         <p class="hero-lead" data-rise="load" style="--d:.5s">예배, 하나님을 알다</p>
         <p class="hero-sub" data-rise="load" style="--d:.65s">To Know God in Worship</p>
         <div class="actions" data-rise="load">
@@ -302,13 +315,50 @@
     </div>
   </section>
 
+  <!-- 소식 받기 -->
+  <section class="connect" aria-labelledby="connectTitle">
+    <div class="connect-in">
+      <div class="connect-copy">
+        <p class="label">DREAMYOUTH 소식</p>
+        <h2 class="connect-title" id="connectTitle">Stay Connected</h2>
+        <p>하나님이 드림유스 가운데 하시는 일을 함께 따라가요.</p>
+      </div>
+      <div class="connect-links">
+        <a href="https://www.instagram.com/dreamyou_th" target="_blank" rel="noopener"><span><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="17.4" cy="6.6" r="1.1" fill="currentColor"/></svg>인스타그램</span><b>@dreamyou_th 팔로우</b><i aria-hidden="true">→</i></a>
+        <a href="https://youtube.com/@dream_youth" target="_blank" rel="noopener"><span><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="4" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 9.2v5.6l4.8-2.8z" fill="currentColor"/></svg>유튜브</span><b>@dream_youth 구독</b><i aria-hidden="true">→</i></a>
+      </div>
+    </div>
+  </section>
+
   <footer class="ft">
-    <p class="ft-logo">DREAMYOUTH</p>
-    <p class="ft-info">드림교회 청소년부 · 인천 남동구 논고개로 77 · 아지트</p>
-    <p class="ft-links"><a href="https://schoolchurch.pages.dev" target="_blank" rel="noopener">스쿨처치</a><a href="https://www.instagram.com/dreamyou_th" target="_blank" rel="noopener">인스타그램</a><a href="https://youtube.com/@dream_youth" target="_blank" rel="noopener">유튜브</a></p>
+    <div class="ft-main">
+      <div class="ft-brand">
+        <p class="ft-logo">Dream Youth</p>
+        <p class="ft-mission">드림유스는 하나님을 알고, 하나님을 예배하며, 세상 가운데 하나님을 드러내는 다음세대입니다.</p>
+        <div class="ft-social">
+          <a href="https://www.instagram.com/dreamyou_th" target="_blank" rel="noopener" aria-label="인스타그램"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="17.4" cy="6.6" r="1.1" fill="currentColor"/></svg></a>
+          <a href="https://youtube.com/@dream_youth" target="_blank" rel="noopener" aria-label="유튜브"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="4" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 9.2v5.6l4.8-2.8z" fill="currentColor"/></svg></a>
+        </div>
+      </div>
+      <div class="ft-cards">
+        <a class="ft-card ft-card-photo" href="https://map.naver.com/p/search/%EC%9D%B8%EC%B2%9C%20%EB%82%A8%EB%8F%99%EA%B5%AC%20%EB%85%BC%EA%B3%A0%EA%B0%9C%EB%A1%9C%2077" target="_blank" rel="noopener">
+          <strong>처음 오셨나요?</strong><span>매주 일요일 오전 11시, 아지트에서 만나요.</span><i aria-hidden="true"></i>
+        </a>
+        <a class="ft-card" href="https://schoolchurch.pages.dev" target="_blank" rel="noopener">
+          <strong>스쿨처치</strong><span>우리 학교로 초대해 주세요.</span><i aria-hidden="true"></i>
+        </a>
+        <a class="ft-card" href="https://youtube.com/@dream_youth" target="_blank" rel="noopener">
+          <strong>예배 다시 보기</strong><span>주일 예배와 말씀을 유튜브에서 만나요.</span><i aria-hidden="true"></i>
+        </a>
+      </div>
+    </div>
+    <div class="ft-bottom">
+      <p>© 2026 DREAMYOUTH · 드림교회 청소년부 · 인천 남동구 논고개로 77 · 아지트</p>
+      <p class="ft-links"><a href="#theme">2027 주제</a><a href="#grow">함께 자라기</a><a href="#contact">오시는 길</a></p>
+    </div>
   </footer>
 
   <script src="home.js?v=20261217c"></script>
-  <script src="school-church/fx.js?v=2"></script>
+  <script src="school-church/fx.js?v=3"></script>
 </body>
 </html>
