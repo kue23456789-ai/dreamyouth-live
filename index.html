@@ -9,7 +9,7 @@
 
   <link rel="preload" href="school-church/fonts/BebasNeue.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="school-church/fonts/PretendardVariable.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="home.css" />
+  <link rel="stylesheet" href="home.css?v=20261217" />
   <script src="school-church/motion.js"></script>
 </head>
 <body>
@@ -32,12 +32,17 @@
     <!-- 첫 화면 -->
     <section class="hero" aria-labelledby="heroTitle">
       <div class="hero-bg" aria-hidden="true"></div>
+      <video class="hero-video" autoplay muted loop playsinline preload="auto" poster="images/camp/hero-poster.jpg" aria-hidden="true" tabindex="-1">
+        <source src="images/camp/hero-m.mp4" type="video/mp4" media="(max-width: 760px)" />
+        <source src="images/camp/hero.mp4" type="video/mp4" />
+      </video>
+      <div class="hero-shade" aria-hidden="true"></div>
       <div class="hero-copy">
         <p class="label" data-rise="load">드림교회 청소년부</p>
         <h1 class="poster" id="heroTitle" data-words="load">DREAM YOUTH</h1>
         <p class="hero-lead" data-rise="load" style="--d:.5s">하나님을 경험하고,<br class="br-m" /> 삶으로 예배하는 청소년 공동체</p>
         <div class="actions" data-rise="load">
-          <a class="btn btn-red" href="#camp">여름수련회 보기</a>
+          <a class="btn btn-red" href="https://youtube.com/@dream_youth" target="_blank" rel="noopener">유튜브 가기</a>
           <a class="btn btn-ghost" href="worship.html">오늘 예배</a>
         </div>
       </div>
@@ -62,7 +67,8 @@
     </section>
 
     <!-- 여름수련회 -->
-    <section class="wrap block" id="camp" aria-labelledby="campTitle">
+    <section class="block camp" id="camp" aria-labelledby="campTitle">
+      <div class="wrap camp-head">
       <div class="rule" aria-hidden="true"><i></i><i></i></div>
       <p class="strip"><b>2026 여름수련회</b><span>7월 30일 ~ 8월 1일</span><span>2박 3일</span></p>
       <div class="head">
@@ -70,7 +76,28 @@
         <h2 class="title-ko" id="campTitle" data-words>마음속에 예수님이 머무실 자리를 내어 드린 사흘</h2>
         <p class="head-desc" data-rise>함께 찬양하고, 서로를 위해 기도하고, 마음껏 웃었던 여름. 드림유스의 2박 3일을 영상과 사진으로 만나 보세요.</p>
       </div>
+      </div>
 
+      <!-- 스크롤하면 사진이 지나가요 (보기용 갤러리 아님) -->
+      <div class="drift" aria-hidden="true">
+        <div class="drift-stage">
+          <p class="drift-word"><span>MAKE</span><span>ROOM</span><small>2026 여름수련회</small></p>
+          <img class="drift-ph" src="images/camp/s/camp-063.jpg" alt="" loading="lazy" decoding="async" style="--x:6%;--w:30vw;--ar:3/2" data-start="0.0" data-speed="1.0" />
+          <img class="drift-ph" src="images/camp/s/camp-077.jpg" alt="" loading="lazy" decoding="async" style="--x:62%;--w:22vw;--ar:4/5" data-start="0.1" data-speed="1.25" />
+          <img class="drift-ph far" src="images/camp/s/camp-283.jpg" alt="" loading="lazy" decoding="async" style="--x:38%;--w:16vw;--ar:1/1" data-start="0.28" data-speed="0.75" />
+          <img class="drift-ph" src="images/camp/s/camp-001.jpg" alt="" loading="lazy" decoding="async" style="--x:66%;--w:30vw;--ar:16/9" data-start="0.42" data-speed="1.05" />
+          <img class="drift-ph" src="images/camp/s/camp-118.jpg" alt="" loading="lazy" decoding="async" style="--x:4%;--w:20vw;--ar:4/5" data-start="0.5" data-speed="1.2" />
+          <img class="drift-ph far" src="images/camp/s/camp-059.jpg" alt="" loading="lazy" decoding="async" style="--x:44%;--w:14vw;--ar:3/4" data-start="0.62" data-speed="0.7" />
+          <img class="drift-ph" src="images/camp/s/camp-233.jpg" alt="" loading="lazy" decoding="async" style="--x:30%;--w:26vw;--ar:3/2" data-start="0.78" data-speed="1.1" />
+          <img class="drift-ph far" src="images/camp/s/camp-216.jpg" alt="" loading="lazy" decoding="async" style="--x:72%;--w:18vw;--ar:1/1" data-start="0.9" data-speed="0.85" />
+          <img class="drift-ph" src="images/camp/s/camp-135.jpg" alt="" loading="lazy" decoding="async" style="--x:8%;--w:28vw;--ar:16/9" data-start="1.02" data-speed="1.0" />
+          <img class="drift-ph" src="images/camp/s/camp-069.jpg" alt="" loading="lazy" decoding="async" style="--x:58%;--w:24vw;--ar:4/5" data-start="1.12" data-speed="1.15" />
+          <img class="drift-ph far" src="images/camp/s/camp-294.jpg" alt="" loading="lazy" decoding="async" style="--x:36%;--w:15vw;--ar:3/4" data-start="1.22" data-speed="0.8" />
+          <img class="drift-ph" src="images/camp/s/camp-139.jpg" alt="" loading="lazy" decoding="async" style="--x:64%;--w:26vw;--ar:3/2" data-start="1.34" data-speed="1.05" />
+        </div>
+      </div>
+
+      <div class="wrap">
       <div class="camp-videos">
         <figure class="video video-short" data-rise>
           <div class="video-frame">
@@ -85,31 +112,7 @@
           <figcaption><span class="label">스케치 영상</span><strong>MAKE ROOM, 2박 3일의 기록</strong><span>예배와 기도, 레크리에이션까지 수련회의 모든 순간을 담았어요.</span></figcaption>
         </figure>
       </div>
-
-      <div class="gallery">
-        <figure class="ph ph-a" data-rise><img src="images/camp/camp-001.jpg" alt="수련회 예배당 무대 앞에 모인 드림유스 학생들의 단체 사진" loading="lazy" /><figcaption>우리 모두 함께</figcaption></figure>
-        <figure class="ph" data-rise="1"><img src="images/camp/camp-063.jpg" alt="손을 들고 찬양하는 학생들" loading="lazy" /><figcaption>손을 들고 찬양하며</figcaption></figure>
-        <figure class="ph" data-rise="2"><img src="images/camp/camp-077.jpg" alt="두 손을 가슴에 모으고 기도하는 학생" loading="lazy" /><figcaption>두 손 모아 기도하며</figcaption></figure>
-        <figure class="ph" data-rise="1"><img src="images/camp/camp-118.jpg" alt="어깨에 손을 얹고 서로를 위해 기도하는 학생들" loading="lazy" /><figcaption>서로를 위해 기도하며</figcaption></figure>
-        <figure class="ph ph-b" data-rise="2"><img src="images/camp/camp-042.jpg" alt="MAKE ROOM 현수막이 걸린 무대에서 말씀을 전하는 모습" loading="lazy" /><figcaption>말씀 앞에 머물며</figcaption></figure>
-        <figure class="ph" data-rise="1"><img src="images/camp/camp-135.jpg" alt="어깨동무를 하고 둥글게 모여 기도하는 학생들" loading="lazy" /><figcaption>어깨를 맞대고</figcaption></figure>
-        <figure class="ph" data-rise="2"><img src="images/camp/camp-233.jpg" alt="빨간 두건을 쓰고 브이를 하는 학생들" loading="lazy" /><figcaption>조별 게임 시간</figcaption></figure>
-        <figure class="ph" data-rise="3"><img src="images/camp/camp-216.jpg" alt="초록 모자를 쓰고 게임을 하는 선생님과 학생들" loading="lazy" /><figcaption>선생님도 함께</figcaption></figure>
       </div>
-
-      <div class="film" aria-label="수련회 사진 더 보기">
-        <div class="film-track">
-          <img src="images/camp/camp-059.jpg" alt="어깨동무를 하고 웃는 두 학생" loading="lazy" />
-          <img src="images/camp/camp-069.jpg" alt="손을 들고 찬양하는 학생" loading="lazy" />
-          <img src="images/camp/camp-283.jpg" alt="손으로 하트를 만든 두 학생" loading="lazy" />
-          <img src="images/camp/camp-079.jpg" alt="함께 기도하는 학생들" loading="lazy" />
-          <img src="images/camp/camp-139.jpg" alt="나란히 서서 사진을 찍은 학생과 선생님들" loading="lazy" />
-          <img src="images/camp/camp-294.jpg" alt="레크리에이션 시간에 춤을 추는 학생들" loading="lazy" />
-          <img src="images/camp/camp-107.jpg" alt="학생의 어깨에 손을 얹고 기도하는 모습" loading="lazy" />
-          <img src="images/camp/camp-225.jpg" alt="빨간 두건을 쓴 학생" loading="lazy" />
-        </div>
-      </div>
-      <p class="note-center"><a class="btn btn-ghost" href="https://photos.app.goo.gl/ouw1FYpRVFuVAgoW8" target="_blank" rel="noopener">사진 앨범 전체 보기</a></p>
     </section>
 
     <!-- 이번 주 -->
@@ -120,12 +123,20 @@
         <p class="label">이번 주 말씀</p>
         <h2 class="title-ko" id="sundayTitle" data-words>이번 주일, 이 말씀으로 함께 예배해요</h2>
       </div>
-      <div class="console" data-rise>
-        <p class="console-title" id="worshipNow">이번 주 말씀</p>
-        <div class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-        <p class="console-meta" id="worshipMeta"></p>
-      </div>
-      <p class="ivory" id="worshipMessage" data-rise></p>
+      <article class="sermon" id="sermon" data-rise>
+        <a class="sermon-thumb" id="sermonLink" href="https://youtube.com/@dream_youth" target="_blank" rel="noopener" aria-label="유튜브에서 설교 영상 보기">
+          <img id="sermonThumb" src="images/camp/s/camp-042.jpg" alt="" loading="lazy" />
+          <span class="sermon-play" aria-hidden="true"></span>
+        </a>
+        <div class="sermon-body">
+          <p class="label" id="sermonDate">이번 주 말씀</p>
+          <h3 class="sermon-title" id="worshipNow">이번 주 말씀</h3>
+          <p class="sermon-passage" id="worshipMeta"></p>
+          <p class="sermon-text" id="worshipMessage"></p>
+          <p class="sermon-video" id="sermonVideo"></p>
+          <a class="btn btn-red" id="sermonBtn" href="https://youtube.com/@dream_youth" target="_blank" rel="noopener">유튜브에서 보기</a>
+        </div>
+      </article>
       <div class="cards">
         <a class="card" href="worship.html" data-rise="0">
           <span class="label">이번 주</span><strong>오늘 예배 보기</strong><span>예배 순서와 찬양, 광고를 한눈에 확인할 수 있어요.</span>
@@ -205,6 +216,6 @@
     <p class="ft-links"><a href="worship.html">오늘 예배</a><a href="school-church.html">스쿨처치</a><a href="https://www.instagram.com/dreamyou_th" target="_blank" rel="noopener">인스타그램</a><a href="https://youtube.com/@dream_youth" target="_blank" rel="noopener">유튜브</a><a href="admin.html">관리자</a></p>
   </footer>
 
-  <script src="home.js"></script>
+  <script src="home.js?v=20261217"></script>
 </body>
 </html>
