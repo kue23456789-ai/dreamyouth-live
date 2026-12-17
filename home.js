@@ -42,7 +42,7 @@
 
     // 이번 주 말씀
     const w = data.worship || {};
-    if (w.title) $("worshipNow").textContent = `NOW / ${w.title}`;
+    if (w.title) $("worshipNow").textContent = w.title;
     $("worshipMeta").textContent = [w.verse, w.preacher].filter(Boolean).join(" · ");
     if (w.message) $("worshipMessage").textContent = w.message;
 
@@ -53,7 +53,7 @@
         const card = el("article", "card");
         card.dataset.rise = String(i % 4);
         card.append(el("span", "label", String(i + 1).padStart(2, "0")));
-        card.append(el("strong", "", [v.title, v.titleEn].filter(Boolean).join(" · ")));
+        card.append(el("strong", "", v.title || v.titleEn));
         const desc = [v.quote ? v.quote.replace(/^["“]|["”]$/g, "") : "", v.desc].filter(Boolean).join(" ");
         if (desc) card.append(el("span", "", desc));
         return card;
