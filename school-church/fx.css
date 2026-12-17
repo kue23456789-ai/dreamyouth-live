@@ -60,4 +60,8 @@
 .fx-node::before { content: ""; position: absolute; left: -6px; top: -5px; width: 12px; height: 12px; border-radius: 50%; background: #070708; border: 2px solid rgba(246, 240, 228, .25); transition: border-color .4s, background .4s, box-shadow .4s, transform .4s; }
 .fx-node::after { content: ""; position: absolute; left: 0; top: 0; height: 3px; width: 100%; background: linear-gradient(90deg, #ffb84d, #e54035); transform: scaleX(0); transform-origin: left; transition: transform .6s cubic-bezier(.2, .8, .2, 1); }
 .fx-node.lit::before { background: #e54035; border-color: #ffb84d; box-shadow: 0 0 14px 3px rgba(229, 64, 53, .55); transform: scale(1.15); }
-.fx-node.lit::after { transform: scaleX(1); }
+.fx-node::after { display: none; }
+
+/* 가로 바는 숨기고 세로줄의 기준점으로만 (스쿨처치) */
+.dk-rule { height: 0 !important; background: none !important; overflow: visible !important; }
+.dk-rule i, .dk-rule::after, .rule::after { display: none !important; }
