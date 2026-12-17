@@ -176,12 +176,10 @@ a.card:hover { border-color: rgba(255, 184, 77, .5); transform: translateY(-4px)
 .press .hero-lead { font-weight: 600; font-size: clamp(16px, 1.8vw, 20px); color: #e9e2d6; }
 
 /* ---------- 푸터 ---------- */
-.ft { max-width: calc(var(--maxw) + var(--gutter) * 2); margin: 0 auto; padding: 40px var(--gutter) calc(env(safe-area-inset-bottom, 0px) + 40px); border-top: 1px solid var(--hair); }
-.ft-top { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; }
+.ft { max-width: calc(var(--maxw) + var(--gutter) * 2); margin: 0 auto; padding: 56px var(--gutter) calc(env(safe-area-inset-bottom, 0px) + 44px); border-top: 1px solid var(--hair); display: flex; flex-direction: column; align-items: center; gap: 18px; text-align: center; }
 .ft-logo { font-family: var(--display); font-size: clamp(54px, 9.6vw, 124px); line-height: .9; }
-.ft-info { max-width: 360px; color: var(--muted); font-size: 15px; }
-.ft-info a { text-decoration: none; }
-.ft-links { display: flex; gap: 18px; justify-content: center; flex-wrap: wrap; margin-top: 28px; font-size: 13px; color: var(--muted); }
+.ft-info { color: var(--muted); font-size: 15px; }
+.ft-links { display: flex; gap: 22px; justify-content: center; flex-wrap: wrap; margin-top: 6px; font-size: 14px; color: var(--muted); }
 .ft-links a { text-decoration: none; }
 .ft-links a:hover { color: var(--amber); }
 
@@ -225,7 +223,6 @@ a.card:hover { border-color: rgba(255, 184, 77, .5); transform: translateY(-4px)
   .steps li { grid-template-columns: 1fr; gap: 4px; padding: 18px 0; }
   .duo { grid-template-columns: 1fr; padding-top: 72px; }
   .feature { min-height: 340px; }
-  .ft-top { flex-direction: column; align-items: flex-start; }
   .br-m { display: inline; }
   .head-desc { font-size: 15.5px; }
   .camp-videos { grid-template-columns: 1fr; }
