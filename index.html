@@ -5,22 +5,25 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#070708" />
   <title>DREAMYOUTH · 드림유스</title>
-  <meta name="description" content="하나님을 알고, 하나님을 예배하며, 세상 가운데 하나님을 드러내는 다음세대. 드림교회 청소년부 드림유스." />
+  <meta name="description" content="2027 드림유스 주제 WORSHIP, 예배 하나님을 알다. 드림교회 청소년부 드림유스." />
 
   <link rel="preload" href="school-church/fonts/BebasNeue.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="school-church/fonts/PretendardVariable.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="home.css?v=20261217b" />
+  <link rel="stylesheet" href="home.css?v=20261217c" />
+  <link rel="stylesheet" href="school-church/fx.css?v=1" />
   <script src="school-church/motion.js"></script>
 </head>
 <body>
-  <a class="skip-link" href="#vision">본문으로 건너뛰기</a>
+  <a class="skip-link" href="#theme">본문으로 건너뛰기</a>
 
   <header class="nv" id="top">
     <a class="nv-logo" href="index.html">DREAMYOUTH</a>
     <button type="button" class="nv-toggle" aria-expanded="false" aria-controls="nvLinks">메뉴 <span aria-hidden="true"></span></button>
     <nav class="nv-links" id="nvLinks" aria-label="주요 메뉴">
+      <a href="#theme">2027 주제</a>
+      <a href="#grow">함께 자라기</a>
       <a href="#camp">여름수련회</a>
-      <a href="school-church.html">스쿨처치</a>
+      <a href="https://schoolchurch.pages.dev" target="_blank" rel="noopener">스쿨처치</a>
       <a href="#contact">오시는 길</a>
       <a href="https://www.instagram.com/dreamyou_th" target="_blank" rel="noopener">인스타그램</a>
       <a href="https://youtube.com/@dream_youth" target="_blank" rel="noopener">유튜브</a>
@@ -36,10 +39,11 @@
         <source src="images/camp/hero.mp4" type="video/mp4" />
       </video>
       <div class="hero-shade" aria-hidden="true"></div>
-      <div class="hero-copy">
-        <p class="label" data-rise="load">드림교회 청소년부</p>
+      <div class="hero-copy" data-parallax>
+        <p class="label" data-rise="load">2027 드림유스 · WORSHIP</p>
         <h1 class="poster" id="heroTitle" data-words="load">DREAM YOUTH</h1>
-        <p class="hero-lead" data-rise="load" style="--d:.5s">하나님을 경험하고,<br class="br-m" /> 삶으로 예배하는 청소년 공동체</p>
+        <p class="hero-lead" data-rise="load" style="--d:.5s">예배, 하나님을 알다</p>
+        <p class="hero-sub" data-rise="load" style="--d:.65s">To Know God in Worship</p>
         <div class="actions" data-rise="load">
           <a class="btn btn-red" href="https://youtube.com/@dream_youth" target="_blank" rel="noopener">유튜브 가기</a>
         </div>
@@ -49,19 +53,92 @@
     <!-- 흐르는 띠 -->
     <div class="marquee" aria-hidden="true">
       <div class="marquee-track">
-        <span>예배</span><span class="o">제자훈련</span><span>공동체</span><span class="o">삶의 예배</span><span>드림유스</span>
-        <span>예배</span><span class="o">제자훈련</span><span>공동체</span><span class="o">삶의 예배</span><span>드림유스</span>
+        <span>WORSHIP</span><span class="o">예배</span><span>하나님을 알다</span><span class="o">TO KNOW GOD</span><span>드림유스</span>
+        <span>WORSHIP</span><span class="o">예배</span><span>하나님을 알다</span><span class="o">TO KNOW GOD</span><span>드림유스</span>
       </div>
     </div>
 
-    <!-- 비전 -->
-    <section class="wrap statement" id="vision" aria-labelledby="visionText">
-      <p class="label">드림유스의 비전</p>
-      <p class="big-ko" id="visionText" data-words>하나님을 알고, 하나님을 예배하며, 세상 가운데 하나님을 드러내는 다음세대.</p>
+    <!-- 2027 주제말씀 -->
+    <section class="wrap statement" id="theme" aria-labelledby="visionText">
+      <p class="label">2027 주제말씀 · 로마서 12:1-2</p>
+      <p class="big-ko" id="visionText" data-words>너희 몸을 하나님이 기뻐하시는 거룩한 산 제물로 드리라. 이는 너희가 드릴 영적 예배니라.</p>
       <div class="statement-sub" data-rise>
         <p id="aboutLead">드림유스(Dream Youth)는 청소년들이 하나님을 인격적으로 만나고, 삶의 주인을 예수 그리스도로 고백하는 세대로 세워지는 공동체입니다.</p>
-        <p id="aboutBody">청소년기는 단순히 ‘지나가는 시기’가 아니라 가치관과 정체성이 결정되는 중요한 때이며, 교회는 이 시기에 말씀과 공동체를 통해 건강한 신앙인으로 성장하도록 돕는 역할을 합니다.</p>
+        <p id="aboutBody">2027년, 우리는 예배 가운데 하나님을 알아 가려 합니다. 주일 한 시간의 예배가 학교와 가정, 삶의 모든 자리로 이어지도록 함께 걸어갑니다.</p>
       </div>
+    </section>
+
+    <!-- 2027 교육목표 -->
+    <section class="wrap block" id="goals" aria-labelledby="goalsTitle">
+      <div class="rule" aria-hidden="true"><i></i><i></i></div>
+      <p class="strip"><b>2027 교육목표</b><span>분별</span><span>발견</span><span>예배자</span></p>
+      <div class="head">
+        <p class="label">교육목표</p>
+        <h2 class="title-ko" id="goalsTitle" data-words>예배로 자라고, 하나님의 목적대로 살아가요</h2>
+      </div>
+      <div class="goals">
+        <article class="goal" data-rise>
+          <span class="goal-num">01</span>
+          <h3>예배를 통해 분별되어<br />자라가는 드림유스</h3>
+          <p>말씀과 기도로 하나님의 뜻을 알아 가며, 세상의 가치관과 삶의 기준을 성경에 비추어 분별하고, 하나님의 뜻을 따라 살아가는 청소년으로 자랍니다.</p>
+        </article>
+        <article class="goal" data-rise="1">
+          <span class="goal-num">02</span>
+          <h3>나를 만드신 하나님을 발견하고<br />그분의 목적대로 살아가는 드림유스</h3>
+          <p>예배 가운데 하나님의 은혜와 사랑을 발견하고, 하나님 안에서 나의 정체성과 사명을 깨달아 가정과 학교, 공동체 등 삶의 모든 자리에서 하나님이 기뻐하시는 예배자로 살아갑니다.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- 함께 자라는 길 -->
+    <section class="wrap block" id="grow" aria-labelledby="growTitle">
+      <div class="rule" aria-hidden="true"><i></i><i></i></div>
+      <p class="strip"><b>함께 자라는 길</b><span>새친구 길잡이</span><span>제자훈련 트랙</span><span>임원단</span></p>
+      <div class="head">
+        <p class="label">드림유스에서 자라기</p>
+        <h2 class="title-ko" id="growTitle" data-words>처음 온 날부터, 예배자로 서는 날까지</h2>
+      </div>
+
+      <article class="prog" data-rise>
+        <header class="prog-head">
+          <span class="label">새친구 길잡이 · 웰컴팀</span>
+          <h3>처음 왔다면,<br />3주 동안 함께 걸어요</h3>
+          <p>부담 없이 교회와 드림유스 공동체를 경험할 수 있도록 웰컴팀이 함께해요. 첫 주에는 전도사님과 잠깐 인사하는 시간이 있고, 3주를 마치면 작은 선물도 준비했어요.</p>
+        </header>
+        <ol class="weeks">
+          <li><span class="wk">1주차</span><strong>하나님은 우리를 사랑하시는 분</strong></li>
+          <li><span class="wk">2주차</span><strong>예수님과 복음</strong><span>예수님은 누구이고, 복음이란 무엇일까?</span></li>
+          <li><span class="wk">3주차</span><strong>교회는 왜 필요할까?</strong><span>드림유스 소개와 제자훈련 트랙 안내</span></li>
+        </ol>
+      </article>
+
+      <article class="prog" data-rise>
+        <header class="prog-head">
+          <span class="label">제자훈련 트랙 · 주일 예배 후 1시간</span>
+          <h3>아는 신앙에서<br />살아내는 신앙으로</h3>
+          <p>세 과정이 겹치지 않게 1년 동안 이어져요. 큐티세미나로 말씀 앞에 서는 법을 배우고, 예배자학교와 제자양육으로 자라 갑니다.</p>
+        </header>
+        <ol class="track">
+          <li><span class="tk-dot" aria-hidden="true"></span><strong>큐티세미나</strong><span>1월 10일 ~ 2월 14일</span><em>설 연휴 2월 7일은 쉬어요</em></li>
+          <li><span class="tk-dot" aria-hidden="true"></span><strong>예배자학교</strong><span>7월 4일 ~ 8월 22일</span></li>
+          <li><span class="tk-dot" aria-hidden="true"></span><strong>제자양육</strong><span>상반기 2월 28일 ~ 5월 30일</span><span>하반기 9월 5일 ~ 11월 28일</span></li>
+        </ol>
+      </article>
+
+      <article class="prog" data-rise>
+        <header class="prog-head">
+          <span class="label">임원단</span>
+          <h3>받은 달란트로<br />함께 섬겨요</h3>
+          <p>다섯 팀의 팀장과 팀원이 부서를 함께 섬기며 직접 경험하고 자라요.</p>
+        </header>
+        <ul class="teams">
+          <li><strong>총괄팀</strong><span>드림유스 전체 섬김</span></li>
+          <li><strong>예배팀</strong><span>주일 예배 준비</span></li>
+          <li><strong>신앙팀</strong><span>말씀과 기도 생활</span></li>
+          <li><strong>기획팀</strong><span>미디어 · 방송 · 크리에이터</span></li>
+          <li><strong>웰컴팀</strong><span>새친구 길잡이</span></li>
+        </ul>
+      </article>
     </section>
 
     <!-- 여름수련회 -->
@@ -95,19 +172,21 @@
         </div>
       </div>
 
-      <div class="wrap">
+      <div class="wrap camp-foot">
       <div class="camp-videos">
         <figure class="video video-short" data-rise>
           <div class="video-frame">
             <iframe src="https://drive.google.com/file/d/1P5Ma1yztv-oAp_7d5dOHZoNZpiGvgp3O/preview" title="2026 드림유스 여름수련회 쇼츠 영상" loading="lazy" allow="autoplay; fullscreen" allowfullscreen></iframe>
           </div>
           <figcaption><span class="label">쇼츠</span><strong>1분으로 보는 여름수련회</strong><span>뜨거웠던 순간만 짧게 모았어요.</span></figcaption>
+          <a class="video-open" href="https://drive.google.com/file/d/1P5Ma1yztv-oAp_7d5dOHZoNZpiGvgp3O/view" target="_blank" rel="noopener">새 창에서 크게 보기 ↗</a>
         </figure>
         <figure class="video video-wide" data-rise="1">
           <div class="video-frame">
             <iframe src="https://drive.google.com/file/d/111hmOjN7-koLKNLcjDBMvoiWmLZm0fym/preview" title="2026 드림유스 여름수련회 스케치 영상" loading="lazy" allow="autoplay; fullscreen" allowfullscreen></iframe>
           </div>
           <figcaption><span class="label">스케치 영상</span><strong>MAKE ROOM, 2박 3일의 기록</strong><span>예배와 기도, 레크리에이션까지 수련회의 모든 순간을 담았어요.</span></figcaption>
+          <a class="video-open" href="https://drive.google.com/file/d/111hmOjN7-koLKNLcjDBMvoiWmLZm0fym/view" target="_blank" rel="noopener">새 창에서 크게 보기 ↗</a>
         </figure>
       </div>
       </div>
@@ -116,7 +195,7 @@
     <!-- 이번 주 -->
     <section class="wrap block" id="sunday" aria-labelledby="sundayTitle">
       <div class="rule" aria-hidden="true"><i></i><i></i></div>
-      <p class="strip"><b>주일 예배</b><span>매주 일요일 오전 11시</span><span>드림교회 7층</span></p>
+      <p class="strip"><b>주일 예배</b><span>매주 일요일 오전 11시</span><span>아지트</span></p>
       <div class="head">
         <p class="label">이번 주 말씀</p>
         <h2 class="title-ko" id="sundayTitle" data-words>이번 주일, 이 말씀으로 함께 예배해요</h2>
@@ -139,11 +218,11 @@
         <a class="card" href="https://youtube.com/@dream_youth" target="_blank" rel="noopener" data-rise="0">
           <span class="label">유튜브</span><strong>지난 예배 다시 보기</strong><span>주일 예배와 말씀을 드림유스 유튜브에서 언제든 다시 볼 수 있어요.</span>
         </a>
-        <a class="card" href="school-church.html" data-rise="1">
+        <a class="card" href="https://schoolchurch.pages.dev" target="_blank" rel="noopener" data-rise="1">
           <span class="label">스쿨처치</span><strong>우리 학교로 초대해요</strong><span>다른 학교의 방문 일정을 보고, 우리 학교가 함께할 날짜를 골라 신청해요.</span>
         </a>
         <a class="card" href="https://map.naver.com/p/search/%EC%9D%B8%EC%B2%9C%20%EB%82%A8%EB%8F%99%EA%B5%AC%20%EB%85%BC%EA%B3%A0%EA%B0%9C%EB%A1%9C%2077" target="_blank" rel="noopener" data-rise="2">
-          <span class="label">처음 오셨나요?</span><strong>언제든 환영해요</strong><span>인천 남동구 논고개로 77, 7층으로 편하게 찾아오세요.</span>
+          <span class="label">처음 오셨나요?</span><strong>언제든 환영해요</strong><span>인천 남동구 논고개로 77, 드림유스 아지트로 편하게 찾아오세요.</span>
         </a>
       </div>
     </section>
@@ -165,7 +244,7 @@
 
     <!-- 스쿨처치 카드 + 연락처 -->
     <section class="wrap duo" id="contact" aria-label="스쿨처치와 연락처">
-      <a class="feature" href="school-church.html" data-rise>
+      <a class="feature" href="https://schoolchurch.pages.dev" target="_blank" rel="noopener" data-rise>
         <span class="label">스쿨처치 신청</span>
         <strong class="feature-title">우리 학교로<br />초대해 주세요</strong>
         <span class="feature-more">일정 보고 신청하기 →</span>
@@ -177,7 +256,7 @@
           <li><a href="https://www.instagram.com/dreamyou_th" target="_blank" rel="noopener"><strong>권규호 전도사</strong><span class="label">담당 전도사 · 인스타그램 메시지</span></a></li>
         </ul>
         <ul class="contact-list">
-          <li><a href="https://map.naver.com/p/search/%EC%9D%B8%EC%B2%9C%20%EB%82%A8%EB%8F%99%EA%B5%AC%20%EB%85%BC%EA%B3%A0%EA%B0%9C%EB%A1%9C%2077" target="_blank" rel="noopener"><strong>인천 남동구 논고개로 77, 7층</strong><span class="label">오시는 길 · 네이버 지도</span></a></li>
+          <li><a href="https://map.naver.com/p/search/%EC%9D%B8%EC%B2%9C%20%EB%82%A8%EB%8F%99%EA%B5%AC%20%EB%85%BC%EA%B3%A0%EA%B0%9C%EB%A1%9C%2077" target="_blank" rel="noopener"><strong>인천 남동구 논고개로 77 · 아지트</strong><span class="label">오시는 길 · 네이버 지도</span></a></li>
           <li><a href="https://www.instagram.com/dreamyou_th" target="_blank" rel="noopener"><strong>@dreamyou_th</strong><span class="label">인스타그램</span></a></li>
         </ul>
       </div>
@@ -186,12 +265,24 @@
     <!-- 핵심 방향 -->
     <section class="wrap block" aria-labelledby="valuesTitle">
       <div class="rule" aria-hidden="true"><i></i><i></i></div>
-      <p class="strip"><b>핵심 방향</b><span>예배</span><span>제자훈련</span><span>공동체</span><span>삶의 예배</span></p>
+      <div class="strip strip-tabs" role="tablist" aria-label="핵심 방향" id="valueTabs"><b>핵심 방향</b>
+        <button type="button" role="tab" aria-selected="true" data-v="0">예배</button><button type="button" role="tab" aria-selected="false" data-v="1">제자훈련</button><button type="button" role="tab" aria-selected="false" data-v="2">공동체</button><button type="button" role="tab" aria-selected="false" data-v="3">삶의 예배</button>
+        <span class="tab-hint">눌러서 설명 보기</span>
+      </div>
       <div class="head">
         <p class="label">우리가 함께 가는 길</p>
         <h2 class="title-ko" id="valuesTitle" data-words>하나님을 알고, 예배하고, 삶으로 드러냅니다</h2>
       </div>
-      <div class="cards cards-values" id="valueGrid"></div>
+      <div class="vpanel" id="valuePanel" role="tabpanel" aria-live="polite" data-rise>
+        <span class="vnum" id="vNum">01</span>
+        <div class="vbody">
+          <p class="label" id="vEn">WORSHIP</p>
+          <strong class="vtitle" id="vTitle">예배</strong>
+          <p class="vquote" id="vQuote">내 삶의 첫 자리를 하나님께 드리는 것</p>
+          <p class="vdesc" id="vDesc">단순히 보는 예배가 아니라 하나님께 반응하는 살아있는 예배를 지향합니다.</p>
+        </div>
+        <div class="vbar" aria-hidden="true"><i id="vBar"></i></div>
+      </div>
     </section>
   </main>
 
@@ -202,16 +293,17 @@
       <p class="label" data-rise>삶의 예배</p>
       <h2 class="title-ko" id="pressTitle" data-words>주일 크리스천이 아닌,<br />매일 크리스천</h2>
       <p class="hero-lead" data-rise>교회 안에서만이 아니라 학교와 가정, 일상 속에서도 예배자로 살아가요.</p>
-      <div class="actions" data-rise><a class="btn btn-red" href="school-church.html">스쿨처치 신청하기</a><a class="btn btn-ghost" href="https://youtube.com/@dream_youth" target="_blank" rel="noopener">유튜브 가기</a></div>
+      <div class="actions" data-rise><a class="btn btn-red" href="https://schoolchurch.pages.dev" target="_blank" rel="noopener">스쿨처치 신청하기</a><a class="btn btn-ghost" href="https://youtube.com/@dream_youth" target="_blank" rel="noopener">유튜브 가기</a></div>
     </div>
   </section>
 
   <footer class="ft">
     <p class="ft-logo">DREAMYOUTH</p>
-    <p class="ft-info">드림교회 청소년부 · 인천 남동구 논고개로 77, 7층</p>
-    <p class="ft-links"><a href="school-church.html">스쿨처치</a><a href="https://www.instagram.com/dreamyou_th" target="_blank" rel="noopener">인스타그램</a><a href="https://youtube.com/@dream_youth" target="_blank" rel="noopener">유튜브</a></p>
+    <p class="ft-info">드림교회 청소년부 · 인천 남동구 논고개로 77 · 아지트</p>
+    <p class="ft-links"><a href="https://schoolchurch.pages.dev" target="_blank" rel="noopener">스쿨처치</a><a href="https://www.instagram.com/dreamyou_th" target="_blank" rel="noopener">인스타그램</a><a href="https://youtube.com/@dream_youth" target="_blank" rel="noopener">유튜브</a></p>
   </footer>
 
-  <script src="home.js?v=20261217b"></script>
+  <script src="home.js?v=20261217c"></script>
+  <script src="school-church/fx.js?v=1"></script>
 </body>
 </html>
