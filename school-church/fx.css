@@ -1,0 +1,53 @@
+/* ==========================================================
+   fx.css — 홈과 스쿨처치가 함께 쓰는 작은 움직임
+   - 맨 위 스크롤 진행 바
+   - 빨강·노랑 선(바)이 그려지고 빛이 지나가요
+   - 알약 띠의 글자가 하나씩 떠올라요
+   - 카드 위에 마우스를 올리면 은은한 빛이 따라와요
+   움직임 줄이기 설정을 켠 사람에게는 모두 꺼져요.
+   ========================================================== */
+.fx-progress { position: fixed; left: 0; top: 0; z-index: 200; width: 100%; height: 3px; transform-origin: 0 50%; transform: scaleX(0); background: linear-gradient(90deg, #e54035, #ffb84d); pointer-events: none; }
+
+/* 바 */
+.rule, .dk-rule { position: relative; overflow: hidden; }
+.fx .rule i, .fx .dk-rule i { transform: scaleX(0); transform-origin: left center; transition: transform 1.1s cubic-bezier(.2, .8, .2, 1); }
+.fx .rule i:last-child, .fx .dk-rule i:last-child { transition-delay: .35s; }
+.fx .rule.fx-on i, .fx .dk-rule.fx-on i { transform: scaleX(1); }
+.fx .rule::after, .fx .dk-rule::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, transparent, rgba(255, 220, 160, .95), transparent) no-repeat; background-size: 180px 100%; background-position: -180px 0; opacity: 0; }
+.fx .rule.fx-on::after, .fx .dk-rule.fx-on::after { opacity: 1; animation: fx-sweep 3.6s 1.2s cubic-bezier(.45, 0, .2, 1) infinite; }
+@keyframes fx-sweep { 0% { background-position: -180px 0; } 70%, 100% { background-position: calc(100% + 180px) 0; } }
+
+/* 알약 띠 */
+.fx .strip > * { opacity: 0; transform: translateY(8px); transition: opacity .6s ease, transform .6s cubic-bezier(.2, .8, .2, 1); transition-delay: calc(var(--i, 0) * 70ms); }
+.fx .strip.fx-on > * { opacity: 1; transform: none; }
+.fx .strip { position: relative; overflow: hidden; }
+.fx .strip::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; background: linear-gradient(100deg, transparent 30%, rgba(255, 184, 77, .10) 50%, transparent 70%) no-repeat; background-size: 220% 100%; background-position: 120% 0; }
+.fx .strip.fx-on::after { animation: fx-strip 5s 1s ease-in-out infinite; }
+@keyframes fx-strip { 0% { background-position: 120% 0; } 60%, 100% { background-position: -120% 0; } }
+
+/* 카드 빛 */
+.fx-spot { position: relative; }
+.fx-glow { position: absolute; inset: 0; z-index: 1; border-radius: inherit; pointer-events: none; opacity: 0; transition: opacity .35s; background: radial-gradient(380px circle at var(--mx, 50%) var(--my, 50%), rgba(255, 184, 77, .13), transparent 62%); }
+.fx-spot:hover .fx-glow { opacity: 1; }
+.fx .card, .fx .goal, .fx .prog, .fx .sermon, .fx .panel { transition: border-color .35s, transform .45s cubic-bezier(.2, .8, .2, 1); }
+.fx .card:hover, .fx .goal:hover, .fx .sermon:hover { transform: translateY(-4px); border-color: rgba(255, 184, 77, .35); }
+.fx .prog:hover, .fx .panel:hover { border-color: rgba(255, 184, 77, .28); }
+
+/* 숫자가 살짝 기울며 들어와요 */
+.fx .goal-num { display: inline-block; transition: transform 1s cubic-bezier(.2, .8, .2, 1), opacity 1s; }
+.fx .goal:not(.is-in) .goal-num { transform: translateY(30px) skewY(6deg); opacity: 0; }
+
+/* 버튼이 마우스를 살짝 따라와요 */
+.fx .btn, .fx .sc-btn { will-change: transform; }
+
+@media (prefers-reduced-motion: reduce) {
+  .fx-progress { display: none; }
+}
+
+/* 스쿨처치 — 고백 세 줄: 마우스를 올리면 빨간 선이 그어지고 글자가 살짝 밀려요 */
+.fx .dk-creed li { position: relative; transition: padding-left .5s cubic-bezier(.2, .8, .2, 1); }
+.fx .dk-creed li::after { content: ""; position: absolute; left: 0; bottom: -1px; height: 2px; width: 100%; background: linear-gradient(90deg, #e54035, #ffb84d); transform: scaleX(0); transform-origin: left; transition: transform .7s cubic-bezier(.2, .8, .2, 1); }
+@media (hover: hover) {
+  .fx .dk-creed li:hover { padding-left: 14px; }
+  .fx .dk-creed li:hover::after { transform: scaleX(1); }
+}

@@ -4,17 +4,22 @@
    그대로 가져와 보여줍니다. 사이트를 고치면 여기도 자동으로 바뀌어요.
 
    짧은 주소
-     /school, /schoolchurch  → 스쿨처치 신청 페이지
+     /school 등 스쿨처치 주소 → https://schoolchurch.pages.dev 로 이동
    ========================================================== */
 
 const ORIGIN = "https://kue23456789-ai.github.io";
 const BASE = "/dreamyouth-live";
 
-const ALIASES = {
-  "/school": "/school-church.html",
-  "/schoolchurch": "/school-church.html",
-  "/school-church": "/school-church.html",
+// 스쿨처치는 따로 떨어진 주소(schoolchurch.pages.dev)로 옮겼어요. 예전 주소로 오면 그쪽으로 보내요.
+const SCHOOL = "https://schoolchurch.pages.dev";
+const MOVED = {
+  "/school": "/",
+  "/schoolchurch": "/",
+  "/school-church": "/",
+  "/school-church.html": "/",
+  "/school-church-admin.html": "/admin",
 };
+const ALIASES = {};
 
 export default {
   async fetch(request) {
@@ -24,6 +29,7 @@ export default {
     }
 
     const clean = url.pathname.replace(/\/+$/, "") || "/";
+    if (MOVED[clean]) return Response.redirect(SCHOOL + MOVED[clean] + url.search, 301);
     const path = ALIASES[clean] || url.pathname;
     const upstream = new URL(BASE + path + url.search, ORIGIN);
 

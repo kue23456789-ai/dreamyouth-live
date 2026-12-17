@@ -48,19 +48,10 @@
       if (w.message) $("worshipMessage").textContent = w.message;
     }
 
-    // 핵심 방향
+    // 핵심 방향 (탭 설명)
     const values = (about.values || []).filter((v) => v && (v.title || v.desc));
-    if (values.length) {
-      $("valueGrid").replaceChildren(...values.map((v, i) => {
-        const card = el("article", "card");
-        card.dataset.rise = String(i % 4);
-        card.append(el("span", "label", String(i + 1).padStart(2, "0")));
-        card.append(el("strong", "", v.title || v.titleEn));
-        const desc = [v.quote ? v.quote.replace(/^["“]|["”]$/g, "") : "", v.desc].filter(Boolean).join(" ");
-        if (desc) card.append(el("span", "", desc));
-        return card;
-      }));
-    }
+    if (values.length) VALUES.splice(0, VALUES.length, ...values);
+    renderValue(current, false);
 
     // 섬기는 이 (연락처)
     if (Array.isArray(data.leaders) && data.leaders.length) {
@@ -76,6 +67,47 @@
         return li;
       }));
     }
+  }
+
+  // 핵심 방향 — 예배·제자훈련·공동체·삶의 예배를 누르면 설명이 바뀌어요
+  const VALUES = [
+    { title: "예배", titleEn: "Worship", quote: "내 삶의 첫 자리를 하나님께 드리는 것", desc: "단순히 보는 예배가 아니라 하나님께 반응하는 살아있는 예배를 지향합니다." },
+    { title: "제자훈련", titleEn: "Discipleship", quote: "아는 신앙 → 살아내는 신앙", desc: "말씀을 배우는 데서 끝나지 않고 삶에서 살아내는 제자로 세웁니다." },
+    { title: "공동체", titleEn: "Community", quote: "서로의 이름을 알고, 서로의 삶을 나누는 공동체", desc: "소그룹과 관계를 통해 혼자가 아닌 함께 믿음으로 성장하는 공동체를 만듭니다." },
+    { title: "삶의 예배", titleEn: "Lifestyle Worship", quote: "주일 크리스천이 아닌, 매일 크리스천", desc: "교회 안에서만이 아니라 학교, 가정, 일상 속에서 예배자로 살아가는 삶을 목표로 합니다." },
+  ];
+  let current = 0;
+  let auto = null;
+  const tabs = [...document.querySelectorAll("#valueTabs [data-v]")];
+  const panel = $("valuePanel");
+  function renderValue(i, animate = true) {
+    const v = VALUES[i];
+    if (!v || !panel) return;
+    current = i;
+    tabs.forEach((t, k) => { t.setAttribute("aria-selected", String(k === i)); t.textContent = VALUES[k]?.title || t.textContent; });
+    const fill = () => {
+      $("vNum").textContent = String(i + 1).padStart(2, "0");
+      $("vEn").textContent = (v.titleEn || "").toUpperCase();
+      $("vTitle").textContent = v.title || "";
+      $("vQuote").textContent = (v.quote || "").replace(/^["“]|["”]$/g, "");
+      $("vDesc").textContent = v.desc || "";
+    };
+    if (!animate || matchMedia("(prefers-reduced-motion: reduce)").matches) { fill(); return; }
+    panel.classList.add("swap");
+    setTimeout(() => { fill(); panel.classList.remove("swap"); }, 220);
+  }
+  function startAuto() {
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    panel?.classList.add("auto");
+    auto = setInterval(() => renderValue((current + 1) % VALUES.length), 6000);
+  }
+  tabs.forEach((t) => t.addEventListener("click", () => {
+    clearInterval(auto); panel.classList.remove("auto");
+    renderValue(Number(t.dataset.v));
+  }));
+  if (panel && "IntersectionObserver" in window) {
+    const once = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { once.disconnect(); startAuto(); } }, { threshold: 0.4 });
+    once.observe(panel);
   }
 
   // 이번 주 말씀 — 드림유스 유튜브에 올라온 최신 영상(썸네일·제목·본문)을 따라 자동으로 바뀌어요.

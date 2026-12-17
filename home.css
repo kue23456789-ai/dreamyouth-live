@@ -153,6 +153,65 @@ a.card:hover { border-color: rgba(255, 184, 77, .5); transform: translateY(-4px)
 .drift-ph.far { z-index: 0; filter: brightness(.55) saturate(.9); box-shadow: none; }
 .camp .camp-videos { margin-top: 0; }
 
+
+/* 2027 교육목표 */
+.goals { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.goal { position: relative; overflow: hidden; display: flex; flex-direction: column; gap: 16px; padding: 34px 32px 36px; border: 1px solid var(--hair); border-radius: 10px; background: linear-gradient(160deg, #241c22 0%, var(--panel) 55%); }
+.goal-num { font-family: var(--display); font-size: clamp(84px, 9vw, 132px); line-height: .8; color: transparent; -webkit-text-stroke: 1.5px var(--amber); }
+.goal h3 { font-size: clamp(22px, 2.3vw, 30px); font-weight: 800; line-height: 1.32; letter-spacing: -0.035em; }
+.goal p { color: var(--muted); font-size: 16px; line-height: 1.75; text-wrap: pretty; }
+
+/* 함께 자라는 길 */
+.prog { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.4fr); gap: 40px; align-items: center; padding: 36px 32px; border: 1px solid var(--hair); border-radius: 10px; background: var(--panel); }
+.prog-head { display: flex; flex-direction: column; gap: 12px; }
+.prog-head h3 { font-size: clamp(26px, 2.8vw, 36px); font-weight: 800; line-height: 1.25; letter-spacing: -0.04em; }
+.prog-head p { color: var(--muted); font-size: 15px; line-height: 1.7; }
+.weeks { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; counter-reset: wk; }
+.weeks li { display: flex; flex-direction: column; gap: 8px; padding: 20px 18px; border-radius: 8px; background: var(--ink); border: 1px solid var(--hair); }
+.weeks .wk { font-size: 12px; font-weight: 800; color: var(--amber); }
+.weeks strong { font-size: 18px; font-weight: 700; line-height: 1.4; }
+.weeks span:not(.wk) { color: var(--muted); font-size: 14px; line-height: 1.55; }
+.track { list-style: none; margin: 0; padding: 0; position: relative; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.track::before { content: ""; position: absolute; left: 7px; right: 7px; top: 7px; height: 2px; background: var(--hair); }
+.track::after { content: ""; position: absolute; left: 7px; right: 7px; top: 7px; height: 2px; background: linear-gradient(90deg, var(--red), var(--amber)); transform: scaleX(var(--tk, 1)); transform-origin: left; transition: transform 1.6s var(--ease) .3s; }
+.dy-motion .prog:not(.is-in) .track { --tk: 0; }
+.track li { position: relative; display: flex; flex-direction: column; gap: 6px; padding-top: 34px; }
+.tk-dot { position: absolute; top: 0; left: 0; width: 16px; height: 16px; border-radius: 50%; background: var(--ink); border: 3px solid var(--amber); z-index: 1; }
+.track strong { font-size: 20px; font-weight: 800; }
+.track span:not(.tk-dot) { color: var(--ivory); font-size: 15px; font-weight: 600; }
+.track em { font-style: normal; color: var(--muted); font-size: 13px; }
+.teams { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
+.teams li { display: flex; flex-direction: column; gap: 6px; padding: 18px; border-radius: 8px; background: var(--ink); border: 1px solid var(--hair); transition: border-color .3s, transform .3s var(--ease); }
+.teams li:hover { border-color: rgba(255,184,77,.5); transform: translateY(-3px); }
+.teams strong { font-size: 18px; font-weight: 800; }
+.teams span { color: var(--muted); font-size: 13px; line-height: 1.5; }
+
+/* 핵심 방향 — 탭 */
+.strip-tabs { flex-wrap: wrap; }
+.strip-tabs button { appearance: none; border: 1px solid transparent; background: transparent; color: var(--muted); font: inherit; font-size: 13px; font-weight: 700; padding: 7px 14px; border-radius: 999px; cursor: pointer; transition: background .25s, color .25s, border-color .25s; }
+.strip-tabs button:hover { color: var(--ivory); border-color: var(--hair); }
+.strip-tabs button[aria-selected="true"] { background: var(--amber); color: var(--ink); }
+.strip-tabs button:focus-visible { outline: 2px solid var(--amber); outline-offset: 2px; }
+.tab-hint { margin-left: auto; font-size: 11px; color: var(--muted); opacity: .8; }
+.vpanel { position: relative; overflow: hidden; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 40px; align-items: center; padding: 44px 40px 48px; border: 1px solid var(--hair); border-radius: 10px; background: radial-gradient(120% 140% at 0% 0%, #2a1e1f 0%, var(--panel) 50%); }
+.vnum { font-family: var(--display); font-size: clamp(110px, 14vw, 200px); line-height: .8; color: var(--red); transition: opacity .22s, transform .22s var(--ease); }
+.vbody { display: flex; flex-direction: column; gap: 12px; transition: opacity .22s, transform .22s var(--ease); }
+.vtitle { font-size: clamp(34px, 4.4vw, 56px); font-weight: 900; letter-spacing: -0.045em; line-height: 1.1; }
+.vquote { font-size: clamp(18px, 1.9vw, 23px); font-weight: 700; color: var(--amber); line-height: 1.45; }
+.vdesc { color: var(--muted); font-size: 16px; line-height: 1.7; max-width: 620px; }
+.vpanel.swap .vnum { opacity: 0; transform: translateY(-14px); }
+.vpanel.swap .vbody { opacity: 0; transform: translateX(18px); }
+.vbar { position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: transparent; }
+.vbar i { display: block; height: 100%; width: 100%; background: linear-gradient(90deg, var(--red), var(--amber)); transform: scaleX(0); transform-origin: left; }
+.vpanel.auto:not(.swap) .vbar i { animation: vbar 6s linear forwards; }
+@keyframes vbar { to { transform: scaleX(1); } }
+
+/* 수련회 영상 — 두 영상 높이를 맞춰요 */
+.camp > .wrap { width: 100%; }
+.camp .camp-videos { grid-template-columns: minmax(0, 0.32fr) minmax(0, 1fr); align-items: end; }
+.video-open { font-size: 13px; font-weight: 700; color: var(--amber); text-decoration: none; }
+.video-open:hover { text-decoration: underline; }
+
 /* 이번 주 말씀 — 유튜브 최신 영상 */
 .sermon { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 36px; align-items: center; padding: 18px; border: 1px solid var(--hair); border-radius: 10px; background: var(--panel); }
 .sermon-thumb { position: relative; display: block; aspect-ratio: 16 / 9; overflow: hidden; border-radius: 6px; background: #141115; }
@@ -201,6 +260,7 @@ a.card:hover { border-color: rgba(255, 184, 77, .5); transform: translateY(-4px)
 /* ---------- 반응형 ---------- */
 @media (max-width: 1020px) {
   .steps li { grid-template-columns: 56px 160px minmax(0, 1fr); }
+  .prog { grid-template-columns: 1fr; gap: 28px; }
 }
 @media (max-width: 760px) {
   .nv { padding-top: calc(env(safe-area-inset-top, 0px) + 12px); padding-bottom: 12px; flex-wrap: wrap; }
@@ -217,6 +277,10 @@ a.card:hover { border-color: rgba(255, 184, 77, .5); transform: translateY(-4px)
   .statement-sub { grid-template-columns: 1fr; gap: 14px; font-size: 15px; }
   .block { padding-top: 72px; gap: 20px; }
   .strip { flex-direction: column; align-items: flex-start; gap: 4px; border-radius: 6px; }
+  .strip-tabs { flex-direction: row; flex-wrap: wrap; align-items: center; gap: 6px; padding: 12px; }
+  .strip-tabs b { width: 100%; margin-bottom: 2px; }
+  .strip-tabs button { padding: 8px 14px; background: rgba(255,255,255,.04); }
+  .tab-hint { margin-top: 4px; }
   .console { flex-direction: column; align-items: flex-start; }
   .console-meta { text-align: left; }
   .cards { grid-template-columns: 1fr; gap: 14px; }
@@ -230,8 +294,21 @@ a.card:hover { border-color: rgba(255, 184, 77, .5); transform: translateY(-4px)
   .drift-ph { --w-m: calc(var(--w) * 1.5); width: min(var(--w-m), 62vw); left: calc(var(--x) * .78); border-radius: 8px; }
   .drift-word span + span { -webkit-text-stroke-width: 1.5px; }
   .sermon { grid-template-columns: 1fr; gap: 18px; padding: 12px; }
+  .goals { grid-template-columns: 1fr; gap: 14px; }
+  .goal { padding: 26px 22px 28px; }
+  .prog { grid-template-columns: 1fr; gap: 24px; padding: 26px 20px; }
+  .weeks { grid-template-columns: 1fr; }
+  .track { grid-template-columns: 1fr; gap: 22px; padding-left: 30px; }
+  .track::before, .track::after { left: 7px; right: auto; top: 8px; bottom: 8px; width: 2px; height: auto; }
+  .track::after { transform: scaleY(var(--tk, 1)); transform-origin: top; }
+  .track li { padding-top: 0; }
+  .tk-dot { left: -30px; top: 3px; }
+  .tab-hint { width: 100%; margin-left: 0; }
+  .vpanel { grid-template-columns: 1fr; gap: 14px; padding: 28px 22px 32px; }
+  .vnum { font-size: 84px; }
+  .camp .camp-videos { grid-template-columns: 1fr; }
   .sermon-body { padding: 4px 6px 10px; }
-  .video-short { width: min(100%, 300px); margin: 0 auto; }
+  .video-short { width: min(100%, 320px); margin: 0 auto; }
   .video figcaption { min-height: 0; }
   .press { margin-top: 72px; padding: 110px var(--gutter); }
 }
