@@ -41,6 +41,44 @@
     io.observe(el);
   });
 
+  // 3-1) 왼쪽 세로줄: 첫 바에서 마지막 바까지 이어지고, 스크롤하면 채워져요
+  const rules = [...document.querySelectorAll(".rule, .dk-rule")];
+  if (rules.length >= 2) {
+    const spine = document.createElement("div");
+    spine.className = "fx-spine";
+    spine.setAttribute("aria-hidden", "true");
+    spine.innerHTML = '<div class="fx-spine-fill"></div><div class="fx-spine-head"></div>';
+    document.body.append(spine);
+    const fillEl = spine.firstChild, head = spine.lastChild;
+    const nodes = rules.map(() => { const n = document.createElement("div"); n.className = "fx-node"; n.setAttribute("aria-hidden", "true"); document.body.append(n); return n; });
+    let top = 0, height = 1, ys = [];
+    const layout = () => {
+      const pos = rules.map((r) => { const b = r.getBoundingClientRect(); return { x: b.left + scrollX, y: b.top + scrollY + 1 }; });
+      const x0 = Math.min(...pos.map((p) => p.x));
+      const x = Math.max(6, x0 - Math.min(30, x0 * 0.55));
+      top = pos[0].y;
+      const footer = document.querySelector(".ft, footer");
+      const end = footer ? footer.getBoundingClientRect().top + scrollY - 40 : pos[pos.length - 1].y;
+      height = Math.max(1, Math.max(end, pos[pos.length - 1].y) - top);
+      Object.assign(spine.style, { left: `${x - 1}px`, top: `${top}px`, height: `${height}px` });
+      ys = pos.map((p) => p.y - top);
+      nodes.forEach((n, i) => Object.assign(n.style, { left: `${x}px`, top: `${pos[i].y}px`, width: `${Math.max(0, pos[i].x - x)}px` }));
+      draw();
+    };
+    const draw = () => {
+      const p = Math.min(height, Math.max(0, scrollY + innerHeight * 0.55 - top));
+      fillEl.style.transform = `scaleY(${(p / height).toFixed(4)})`;
+      head.style.top = `${p}px`;
+      head.style.opacity = p > 0 && p < height ? "1" : "0";
+      nodes.forEach((n, i) => n.classList.toggle("lit", p >= ys[i]));
+    };
+    addEventListener("scroll", () => requestAnimationFrame(draw), { passive: true });
+    addEventListener("resize", layout);
+    addEventListener("load", layout);
+    if ("ResizeObserver" in window) new ResizeObserver(() => requestAnimationFrame(layout)).observe(document.body);
+    layout();
+  }
+
   if (!fine) return; // 아래는 마우스가 있는 컴퓨터에서만
 
   // 4) 카드 위 은은한 빛
