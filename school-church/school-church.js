@@ -680,6 +680,7 @@
       console.warn("사이트 문구를 불러오지 못했어요. 기본 문구로 보여요.", err);
     } finally {
       document.documentElement.classList.remove("sc-content-loading");
+      window.DYMotion?.refresh();
     }
   }
 

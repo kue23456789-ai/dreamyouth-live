@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="theme-color" content="#111111" />
+  <meta name="theme-color" content="#070708" />
   <title>School Church · DREAMYOUTH</title>
   <meta name="description" content="학교에서도, 우리는 교회입니다. 드림유스 전도사님이 우리 학교로 찾아가 함께 예배하고 기도해요." />
   <!-- 운영 API 주소: Worker 배포 후 실제 주소로 바꿔주세요. localhost에서는 자동으로 http://localhost:8787 을 사용합니다. -->
@@ -13,11 +13,14 @@
   <meta name="sc-contact-name" content="권규호 전도사" />
 
   <link rel="preload" href="school-church/fonts/PretendardVariable.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="school-church/fonts/BebasNeue.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="school-church/school-church.css" />
-  <!-- 관리자 화면에서 바꾼 문구를 불러오는 동안 옛 문구가 잠깐 보이지 않게 (최대 1.2초) -->
-  <script>document.documentElement.classList.add("sc-content-loading");setTimeout(function(){document.documentElement.classList.remove("sc-content-loading")},1200);</script>
+  <link rel="stylesheet" href="school-church/dark.css" />
+  <!-- 관리자 화면에서 바꾼 문구를 불러오는 동안 옛 문구가 잠깐 보이지 않게 (최대 1.2초). 모션은 문구가 들어온 뒤 시작 -->
+  <script>document.documentElement.classList.add("sc-content-loading");document.documentElement.setAttribute("data-motion-defer","");setTimeout(function(){document.documentElement.classList.remove("sc-content-loading");window.DYMotion&&DYMotion.refresh()},1200);</script>
+  <script src="school-church/motion.js"></script>
 </head>
-<body>
+<body class="sc-dark">
   <a class="skip-link" href="#schedule">본문으로 건너뛰기</a>
 
   <header class="sc-header">
@@ -28,6 +31,7 @@
       <a href="#schedule">방문 일정</a>
       <a href="#intro">스쿨처치 소개</a>
       <a href="#apply">신청하기</a>
+      <a href="index.html">드림유스 홈</a>
     </nav>
   </header>
 
@@ -36,24 +40,44 @@
     <section class="sc-hero" aria-labelledby="heroTitle">
       <div class="sc-hero-bg" aria-hidden="true"></div>
       <div class="sc-hero-copy">
-        <h1 id="heroTitle" class="sc-hero-title" data-c="hero.title">School Church</h1>
-        <p class="sc-hero-lead" data-c="hero.lead">학교에서도, 우리는 교회입니다.</p>
-        <p class="sc-hero-sub" data-c="hero.sub">학교 안에 기도모임을 세우는 첫걸음, <span class="nb">함께 시작해요.</span></p>
+        <p class="dk-label" data-rise="load">DREAMYOUTH · 스쿨처치</p>
+        <h1 id="heroTitle" class="sc-hero-title" data-c="hero.title" data-words>School Church</h1>
+        <p class="sc-hero-lead" data-c="hero.lead" data-rise="load" style="--d:.5s">학교에서도, 우리는 교회입니다.</p>
+        <p class="sc-hero-sub" data-c="hero.sub" data-rise="load" style="--d:.65s">학교 안에 기도모임을 세우는 첫걸음, <span class="nb">함께 시작해요.</span></p>
+        <div class="sc-hero-actions" data-rise="load" style="--d:.8s">
+          <a class="sc-btn sc-btn-red" href="#schedule" data-c="hero.cta">일정 보고 신청하기</a>
+          <a class="sc-btn sc-btn-ghost" href="#intro">스쿨처치 소개</a>
+        </div>
       </div>
-      <div class="sc-hero-bar">
-        <ol class="sc-steps" aria-label="신청 순서">
-          <li><span>01</span> 일정 확인</li>
-          <li aria-hidden="true" class="sc-step-arrow">→</li>
-          <li><span>02</span> 만남 선택</li>
-          <li aria-hidden="true" class="sc-step-arrow">→</li>
-          <li><span>03</span> 방문 신청</li>
-        </ol>
-        <a class="sc-btn sc-btn-light" href="#schedule" data-c="hero.cta">일정 보고 신청하기</a>
+    </section>
+
+    <div class="dk-marquee" aria-hidden="true">
+      <div class="dk-marquee-track">
+        <span>PRAY AT SCHOOL</span><span class="o">BE THE CHURCH</span><span>SCHOOL CHURCH</span><span class="o">WORSHIP</span><span>DREAM YOUTH</span>
+        <span>PRAY AT SCHOOL</span><span class="o">BE THE CHURCH</span><span>SCHOOL CHURCH</span><span class="o">WORSHIP</span><span>DREAM YOUTH</span>
       </div>
+    </div>
+
+    <section class="dk-wrap dk-statement" aria-label="스쿨처치 이야기">
+      <p class="dk-label">WHY SCHOOL CHURCH · 왜 학교인가요</p>
+      <p class="dk-big" data-words>매일 가는 학교가 예배의 자리가 될 수 있어요. 친구와 드리는 작은 기도가 교회의 시작입니다.</p>
+    </section>
+
+    <section class="dk-wrap dk-block" aria-labelledby="howTitle">
+      <div class="dk-rule" aria-hidden="true"><i></i><i></i></div>
+      <p class="dk-label">신청 순서</p>
+      <h2 id="howTitle" class="dk-display" data-words>HOW IT WORKS</h2>
+      <ol class="dk-steps">
+        <li data-rise><span class="dk-label">STEP 01</span><strong>일정 확인</strong><span>달력에서 다른 학교의 방문 일정을 확인해요.</span></li>
+        <li data-rise><span class="dk-label">STEP 02</span><strong>만남 선택</strong><span>학교 안 모임 예배나 정문 앞 기도 중에 골라요.</span></li>
+        <li data-rise><span class="dk-label">STEP 03</span><strong>방문 신청</strong><span>날짜·시간·장소를 남기면 담당자가 연락합니다.</span></li>
+        <li data-rise><span class="dk-label">STEP 04</span><strong>함께 예배</strong><span>정해진 날, 우리 학교에서 함께 예배하고 기도해요.</span></li>
+      </ol>
     </section>
 
     <!-- ② 월간 방문 일정 -->
     <section id="schedule" class="sc-section" aria-labelledby="scheduleTitle">
+      <p class="dk-display dk-sec-display" aria-hidden="true" data-words>SCHEDULE</p>
       <div class="sc-section-head">
         <h2 id="scheduleTitle" data-c="schedule.title">우리 학교에서 <span class="nb">만나요.</span></h2>
         <p data-c="schedule.desc">다른 학교의 방문 일정을 확인하고, <br class="br-pc" />우리 학교가 함께할 날짜를 골라주세요.</p>
@@ -110,6 +134,7 @@
 
     <!-- ③ 스쿨처치 소개와 만남 선택 -->
     <section id="intro" class="sc-section" aria-labelledby="introTitle">
+      <p class="dk-display dk-sec-display" aria-hidden="true" data-words>TWO WAYS TO MEET</p>
       <div class="sc-section-head">
         <h2 id="introTitle" data-c="intro.title">작은 기도에서 <span class="nb">시작되는 교회.</span></h2>
         <p data-c="intro.desc">스쿨처치는 학생들이 친구들과 함께 기도하며 학교에서도 교회로 살아가는 모임이에요. 드림유스는 그 시작과 예배를 함께해요.</p>
@@ -118,7 +143,7 @@
       <p class="sc-picked hidden" id="pickedDate" role="status"></p>
 
       <div class="sc-cards">
-        <article class="sc-card sc-card-classroom">
+        <article class="sc-card sc-card-classroom" data-rise>
           <div class="sc-card-bg" aria-hidden="true"></div>
           <div class="sc-card-body">
             <span class="sc-pill" data-c="card.worship.pill">이미 기도모임이 있어요</span>
@@ -128,7 +153,7 @@
             <button type="button" class="sc-btn sc-btn-dark sc-card-btn" data-pick-type="worship"><span data-c="card.worship.button">신청하기</span> <span aria-hidden="true">→</span></button>
           </div>
         </article>
-        <article class="sc-card sc-card-gate">
+        <article class="sc-card sc-card-gate" data-rise="1">
           <div class="sc-card-bg" aria-hidden="true"></div>
           <div class="sc-card-body">
             <span class="sc-pill" data-c="card.gate.pill">기도모임을 시작하고 싶어요</span>
@@ -144,6 +169,7 @@
 
     <!-- ④ 신청서 -->
     <section id="apply" class="sc-section sc-apply" aria-labelledby="applyTitle">
+      <p class="dk-display dk-sec-display" aria-hidden="true" data-words>INVITE US</p>
       <div class="sc-apply-card">
         <div class="sc-apply-head">
           <h2 id="applyTitle" data-c="apply.title">우리 학교로 <span class="nb">초대해요.</span></h2>
@@ -272,7 +298,7 @@
   </dialog>
 
   <footer class="sc-footer">
-    <p class="sc-footer-logo">DREAMYOUTH.</p>
+    <p class="sc-footer-logo">DREAMYOUTH</p>
     <p><span data-c="footer.org">드림교회 청소년부</span> · <a href="index.html">드림유스 홈</a></p>
   </footer>
 
