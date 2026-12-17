@@ -18,7 +18,7 @@
   <link rel="preload" href="school-church/fonts/BebasNeue.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="school-church/school-church.css" />
   <link rel="stylesheet" href="school-church/dark.css" />
-  <link rel="stylesheet" href="school-church/fx.css?v=1" />
+  <link rel="stylesheet" href="school-church/fx.css?v=2" />
   <!-- 관리자 화면에서 바꾼 문구를 불러오는 동안 옛 문구가 잠깐 보이지 않게 (최대 1.2초). 모션은 문구가 들어온 뒤 시작 -->
   <script>document.documentElement.classList.add("sc-content-loading");document.documentElement.setAttribute("data-motion-defer","");setTimeout(function(){document.documentElement.classList.remove("sc-content-loading");window.DYMotion&&DYMotion.refresh()},1200);</script>
   <script src="school-church/motion.js"></script>
@@ -61,6 +61,7 @@
     </div>
 
     <section class="dk-wrap dk-statement" aria-labelledby="creedTitle">
+      <div class="dk-rule dk-rule-sec" aria-hidden="true"><i></i><i></i></div>
       <p class="dk-label" id="creedTitle">우리의 고백</p>
       <ol class="dk-creed">
         <li data-rise><span class="dk-label">01</span><p class="dk-big" data-words>학교에서도 나는<br />하나님의 자녀입니다.</p></li>
@@ -83,6 +84,7 @@
 
     <!-- ② 월간 방문 일정 -->
     <section id="schedule" class="sc-section" aria-labelledby="scheduleTitle">
+      <div class="dk-rule dk-rule-sec" aria-hidden="true"><i></i><i></i></div>
       <p class="dk-label dk-sec-label">방문 일정</p>
       <div class="sc-section-head">
         <h2 id="scheduleTitle" data-c="schedule.title">우리 학교에서 <span class="nb">만나요.</span></h2>
@@ -140,6 +142,7 @@
 
     <!-- ③ 스쿨처치 소개와 만남 선택 -->
     <section id="intro" class="sc-section" aria-labelledby="introTitle">
+      <div class="dk-rule dk-rule-sec" aria-hidden="true"><i></i><i></i></div>
       <p class="dk-label dk-sec-label">두 가지 만남</p>
       <div class="sc-section-head">
         <h2 id="introTitle" data-c="intro.title">작은 기도에서 <span class="nb">시작되는 교회.</span></h2>
@@ -175,6 +178,7 @@
 
     <!-- ④ 신청서 -->
     <section id="apply" class="sc-section sc-apply" aria-labelledby="applyTitle">
+      <div class="dk-rule dk-rule-sec" aria-hidden="true"><i></i><i></i></div>
       <p class="dk-label dk-sec-label">방문 신청</p>
       <div class="sc-apply-card">
         <div class="sc-apply-head">
@@ -309,6 +313,6 @@
   </footer>
 
   <script src="school-church/school-church.js"></script>
-  <script src="school-church/fx.js?v=1"></script>
+  <script src="school-church/fx.js?v=2"></script>
 </body>
 </html>

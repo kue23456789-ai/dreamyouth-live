@@ -283,3 +283,4 @@ html:has(.sc-dark) { background: #070708; }
   .sc-dark .sc-apply-card { padding: 26px 18px; }
   .sc-dark .sc-footer { margin-top: 80px; text-align: left; }
 }
+.dk-rule-sec { margin-bottom: 22px; }
