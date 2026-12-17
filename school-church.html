@@ -4,8 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#070708" />
-  <title>School Church · DREAMYOUTH</title>
-  <meta name="description" content="학교에서도, 우리는 교회입니다. 드림유스 전도사님이 우리 학교로 찾아가 함께 예배하고 기도해요." />
+  <title>School Church · 스쿨처치</title>
+  <meta name="description" content="학교에서도 나는 하나님의 자녀입니다. 학교에서도 나는 몸 된 교회입니다. 학교에서도 나는 그리스도인입니다. 전도사님이 우리 학교로 찾아가 함께 예배하고 기도해요." />
   <!-- 운영 API 주소: Worker 배포 후 실제 주소로 바꿔주세요. localhost에서는 자동으로 http://localhost:8787 을 사용합니다. -->
   <meta name="sc-api-base" content="https://dreamyouth-schoolchurch.kue23456789.workers.dev" />
   <!-- 신청 후 문자로 알릴 담당자 번호 -->
@@ -24,14 +24,13 @@
   <a class="skip-link" href="#schedule">본문으로 건너뛰기</a>
 
   <header class="sc-header">
-    <a class="sc-logo" href="#top" aria-label="DREAMYOUTH 스쿨처치 처음으로">
-      <b>DREAMYOUTH.</b><span class="sc-logo-sep" aria-hidden="true">/</span><span>SCHOOL CHURCH</span>
+    <a class="sc-logo" href="#top" aria-label="스쿨처치 처음으로">
+      <b>SCHOOL CHURCH</b>
     </a>
     <nav class="sc-nav" aria-label="주요 메뉴">
       <a href="#schedule">방문 일정</a>
       <a href="#intro">스쿨처치 소개</a>
       <a href="#apply">신청하기</a>
-      <a href="index.html">드림유스 홈</a>
     </nav>
   </header>
 
@@ -40,7 +39,7 @@
     <section class="sc-hero" aria-labelledby="heroTitle">
       <div class="sc-hero-bg" aria-hidden="true"></div>
       <div class="sc-hero-copy">
-        <p class="dk-label" data-rise="load">DREAMYOUTH · SCHOOL CHURCH</p>
+        <p class="dk-label" data-rise="load">SCHOOL CHURCH</p>
         <h1 id="heroTitle" class="sc-hero-title" data-c="hero.title" data-words>스쿨처치</h1>
         <p class="sc-hero-lead" data-c="hero.lead" data-rise="load" style="--d:.5s">학교에서도, 우리는 교회입니다.</p>
         <p class="sc-hero-sub" data-c="hero.sub" data-rise="load" style="--d:.65s">학교 안에 기도모임을 세우는 첫걸음, <span class="nb">함께 시작해요.</span></p>
@@ -53,14 +52,18 @@
 
     <div class="dk-marquee" aria-hidden="true">
       <div class="dk-marquee-track">
-        <span>학교에서 기도해요</span><span class="o">우리가 교회예요</span><span>스쿨처치</span><span class="o">함께 예배해요</span><span>드림유스</span>
-        <span>학교에서 기도해요</span><span class="o">우리가 교회예요</span><span>스쿨처치</span><span class="o">함께 예배해요</span><span>드림유스</span>
+        <span>하나님의 자녀</span><span class="o">몸 된 교회</span><span>그리스도인</span><span class="o">학교에서도</span><span>스쿨처치</span>
+        <span>하나님의 자녀</span><span class="o">몸 된 교회</span><span>그리스도인</span><span class="o">학교에서도</span><span>스쿨처치</span>
       </div>
     </div>
 
-    <section class="dk-wrap dk-statement" aria-label="스쿨처치 이야기">
-      <p class="dk-label">왜 학교인가요?</p>
-      <p class="dk-big" data-words>매일 가는 학교가 예배의 자리가 될 수 있어요. 친구와 드리는 작은 기도가 교회의 시작입니다.</p>
+    <section class="dk-wrap dk-statement" aria-labelledby="creedTitle">
+      <p class="dk-label" id="creedTitle">우리의 고백</p>
+      <ol class="dk-creed">
+        <li data-rise><span class="dk-label">01</span><p class="dk-big" data-words>학교에서도 나는<br />하나님의 자녀입니다.</p></li>
+        <li data-rise><span class="dk-label">02</span><p class="dk-big" data-words>학교에서도 나는<br />몸 된 교회입니다.</p></li>
+        <li data-rise><span class="dk-label">03</span><p class="dk-big" data-words>학교에서도 나는<br />그리스도인입니다.</p></li>
+      </ol>
     </section>
 
     <section class="dk-wrap dk-block" aria-labelledby="howTitle">
@@ -137,7 +140,7 @@
       <p class="dk-label dk-sec-label">두 가지 만남</p>
       <div class="sc-section-head">
         <h2 id="introTitle" data-c="intro.title">작은 기도에서 <span class="nb">시작되는 교회.</span></h2>
-        <p data-c="intro.desc">스쿨처치는 학생들이 친구들과 함께 기도하며 학교에서도 교회로 살아가는 모임이에요. 드림유스는 그 시작과 예배를 함께해요.</p>
+        <p data-c="intro.desc">스쿨처치는 학생들이 친구들과 함께 기도하며 학교에서도 교회로 살아가는 모임이에요. 전도사님이 그 시작과 예배를 함께해요.</p>
       </div>
 
       <p class="sc-picked hidden" id="pickedDate" role="status"></p>
@@ -298,8 +301,8 @@
   </dialog>
 
   <footer class="sc-footer">
-    <p class="sc-footer-logo">DREAMYOUTH</p>
-    <p><span data-c="footer.org">드림유스 스쿨처치</span> · <a href="index.html">드림유스 홈</a></p>
+    <p class="sc-footer-logo">SCHOOL CHURCH</p>
+    <p><span data-c="footer.org">학교에서도, 우리는 교회입니다.</span></p>
   </footer>
 
   <script src="school-church/school-church.js"></script>

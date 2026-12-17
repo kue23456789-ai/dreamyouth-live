@@ -106,6 +106,9 @@ html:has(.sc-dark) { background: #070708; }
 /* ---------- 이야기 · 순서 ---------- */
 .dk-statement { display: flex; flex-direction: column; gap: 28px; padding-top: 130px; padding-bottom: 40px; }
 .dk-block { display: flex; flex-direction: column; gap: 24px; padding-top: 96px; }
+.dk-creed { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--hair); }
+.dk-creed li { display: grid; grid-template-columns: 72px minmax(0, 1fr); align-items: baseline; gap: 16px; padding: 34px 0; border-bottom: 1px solid var(--hair); }
+.dk-creed .dk-big { font-size: clamp(30px, 4.6vw, 60px); }
 .dk-rule { display: flex; height: 3px; background: var(--hair); }
 .dk-rule i:first-child { width: 90px; background: var(--red); }
 .dk-rule i:last-child { width: 40px; background: var(--amber); }
@@ -157,13 +160,13 @@ html:has(.sc-dark) { background: #070708; }
 .sc-dark .sc-card-classroom .sc-card-bg {
   background:
     linear-gradient(180deg, rgba(7,7,8,.25) 0%, rgba(7,7,8,.72) 38%, rgba(7,7,8,.96) 70%),
-    var(--img-classroom, url("../images/camp/camp-135.jpg")) center 35% / cover no-repeat,
+    var(--img-classroom, url("images/card-worship.jpg")) center 40% / cover no-repeat,
     linear-gradient(160deg, #3a2c25 0%, #1e1820 100%);
 }
 .sc-dark .sc-card-gate .sc-card-bg {
   background:
     linear-gradient(180deg, rgba(7,7,8,.25) 0%, rgba(7,7,8,.72) 38%, rgba(7,7,8,.96) 70%),
-    var(--img-gate, url("../images/camp/camp-118.jpg")) center 35% / cover no-repeat,
+    var(--img-gate, url("images/card-gate.jpg")) center 45% / cover no-repeat,
     linear-gradient(170deg, #2f3226 0%, #1e1820 100%);
 }
 .sc-dark .sc-card-bg::after { display: none; }
@@ -266,6 +269,7 @@ html:has(.sc-dark) { background: #070708; }
   .dk-statement { padding-top: 84px; padding-bottom: 10px; gap: 20px; }
   .dk-block { padding-top: 72px; gap: 18px; }
   .dk-steps li { grid-template-columns: 1fr; gap: 4px; padding: 18px 0; }
+  .dk-creed li { grid-template-columns: 1fr; gap: 8px; padding: 24px 0; }
 
   .sc-dark #schedule, .sc-dark #intro, .sc-dark #apply { padding-top: 80px; }
   .dk-sec-display { margin-bottom: 12px; }

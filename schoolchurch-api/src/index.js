@@ -1,3 +1,4 @@
+import { latestYoutube } from "./youtube.js";
 /* ==========================================================
    DREAMYOUTH SCHOOL CHURCH API (Cloudflare Worker + D1)
 
@@ -633,6 +634,17 @@ export default {
     try {
       if (path === "/api/schedule" && request.method === "GET") return await getSchedule(url, ctx);
       if (path === "/api/content" && request.method === "GET") return await getContent(ctx);
+      if (path === "/api/youtube/latest" && request.method === "GET") {
+        try {
+          const video = await latestYoutube(env);
+          return new Response(JSON.stringify({ ok: true, video }), {
+            headers: { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "public, max-age=600", ...cors(origin, env) },
+          });
+        } catch (err) {
+          console.warn("유튜브 영상을 읽지 못했어요", err);
+          return json({ ok: false, error: "유튜브 영상을 불러오지 못했어요." }, 502, ctx);
+        }
+      }
       const img = path.match(/^\/api\/images\/([a-z]+)$/);
       if (img && request.method === "GET" && IMAGE_KEYS.includes(img[1])) return await getImage(img[1], ctx);
       if (path === "/api/applications" && request.method === "POST") return await createApplication(request, ctx);
